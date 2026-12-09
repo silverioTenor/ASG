@@ -37,7 +37,7 @@
     "cordova-plugin-ionic-keyboard": "2.2.0",
     "cordova-plugin-native-keyboard": "2.0.5",
     "core-js": "3.32.1",
-    "firebase": "10.3.0",
+    "firebase": "10.9.0",
     "rxjs": "7.5.0",
     "tslib": "2.6.2",
     "zone.js": "0.13.1"
