@@ -1,14 +1,16 @@
 <ion-content class="swiper-no-swiping">
   <div id="geral">
-    <div class="container top" [hidden]="keyboard.isVisible">
+    <div class="container top" [hidden]="keyboardVisibility.visible$ | async">
       <img src="/assets/logoPrincipal.png">
     </div>
 
-    <ion-slides>
-      <ion-slide>
+    <swiper-container
+      #loginSwiper
+      class="login-slides"
+      slides-per-view="1"
+      (swiperslidechange)="onSlideChange()">
+      <swiper-slide>
         <div class="slide-inner ion-padding">
-          <!-- <span>Login</span> -->
-
           <ion-item class="ion-margin-top" lines="none">
             <ion-input type="email" placeholder="E-mail" [(ngModel)]="userLogin.email"></ion-input>
           </ion-item>
@@ -23,19 +25,13 @@
             <span routerLink="../password">Esqueci a senha</span>
           </div>
         </div>
-      </ion-slide>
+      </swiper-slide>
 
-      <ion-slide>
+      <swiper-slide>
         <div class="slide-inner ion-padding">
-          <!-- <span>Cadastro</span> -->
-
           <ion-item class="ion-margin-top" lines="none">
             <ion-input type="text" placeholder="CNPJ"></ion-input>
           </ion-item>
-
-          <!-- <ion-item class="ion-margin-top" lines="none">
-                <ion-input type="text" placeholder="Razão Social"></ion-input>
-              </ion-item> -->
 
           <ion-item class="ion-margin-top" lines="none">
             <ion-input type="email" placeholder="E-mail" [(ngModel)]="userRegister.email"></ion-input>
@@ -47,17 +43,17 @@
 
           <ion-button class="ion-margin-top" (click)="register()" color="light" expand="block">Cadastrar</ion-button>
         </div>
-      </ion-slide>
-    </ion-slides>
+      </swiper-slide>
+    </swiper-container>
 
-    <div class="container bottom" [hidden]="keyboard.isVisible">
-      <ion-segment>
-        <ion-button (click)="mouseEvent($event)">
+    <div class="container bottom" [hidden]="keyboardVisibility.visible$ | async">
+      <ion-segment [value]="activeMode">
+        <ion-segment-button value="login" (click)="setMode('login')">
           <ion-label>Login</ion-label>
-        </ion-button>
-        <ion-button (click)="mouseEvent($event)">
+        </ion-segment-button>
+        <ion-segment-button value="register" (click)="setMode('register')">
           <ion-label>Cadastro</ion-label>
-        </ion-button>
+        </ion-segment-button>
       </ion-segment>
     </div>
   </div>

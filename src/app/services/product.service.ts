@@ -1,41 +1,43 @@
 import { Product } from '../model/product';
 import { Injectable } from '@angular/core';
-import { AngularFirestore, AngularFirestoreCollection } from '@angular/fire/firestore';
-import { map } from 'rxjs/operators';
+import {
+  Firestore,
+  addDoc,
+  collection,
+  collectionData,
+  deleteDoc,
+  doc,
+  docData,
+  updateDoc
+} from '@angular/fire/firestore';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
 
-  private productsCollection: AngularFirestoreCollection<Product>;
-
-  constructor(private afs: AngularFirestore) {
-    this.productsCollection = this.afs.collection<Product>('Produtos');
+  constructor(private firestore: Firestore) {
   }
   getProducts() {
-    return this.productsCollection.snapshotChanges().pipe(
-      map(actions => {
-        return actions.map(a => {
-          const data = a.payload.doc.data();
-          const id = a.payload.doc.id;
-
-          return { id, ...data };
-        });
-      })
-    )
+    const productsRef = collection(this.firestore, 'Produtos');
+    return collectionData(productsRef, { idField: 'id' }) as Observable<Product[]>;
   }
 
   addProduct(product: Product) {
-    return this.productsCollection.add(product);
+    return addDoc(collection(this.firestore, 'Produtos'), product);
   }
 
   getProduct(id: string) {
-    return this.productsCollection.doc<Product>(id).valueChanges();
+    return docData(doc(this.firestore, 'Produtos', id), { idField: 'id' }) as Observable<Product>;
   }
 
-  updateProduct(id: string, product: Product) { }
+  updateProduct(id: string, product: Product) {
+    return updateDoc(doc(this.firestore, 'Produtos', id), { ...product });
+  }
 
-  deleteProduct(id: string) { }
+  deleteProduct(id: string) {
+    return deleteDoc(doc(this.firestore, 'Produtos', id));
+  }
 
 }

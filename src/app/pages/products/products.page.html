@@ -8,15 +8,33 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <!-- Refresh da página -->
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- botão que redireciona para a página de cadastro de produtos -->
+  <ion-list *ngIf="products.length">
+    <ion-item *ngFor="let product of products">
+      <ion-thumbnail slot="start" *ngIf="product.picture">
+        <img [src]="product.picture" [alt]="product.name || 'Produto'">
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ product.name }}</h2>
+        <p *ngIf="product.price">{{ product.price | currency: 'BRL' }}</p>
+        <p *ngIf="product.description">{{ product.description }}</p>
+      </ion-label>
+      <ion-button fill="clear" [routerLink]="['/add-products', product.id]" aria-label="Editar produto">
+        <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-text color="medium" *ngIf="!products.length">
+    <p>Nenhum produto cadastrado.</p>
+  </ion-text>
+
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-      <ion-fab-button color="primary" routerLink="/add-products">
-        <ion-icon name="add"></ion-icon>
-      </ion-fab-button>
-    </ion-fab>
+    <ion-fab-button color="primary" routerLink="/add-products">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

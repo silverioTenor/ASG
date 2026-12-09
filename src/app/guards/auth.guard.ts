@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
-import { AuthService } from './../services/auth.service';
+import { CanActivate, Router, UrlTree } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+import { Observable } from 'rxjs';
+import { map, take } from 'rxjs/operators';
+import { authState } from '@angular/fire/auth';
 
 @Injectable({
   providedIn: 'root'
@@ -12,13 +15,10 @@ export class AuthGuard implements CanActivate {
     private router: Router
   ) { }
 
-  canActivate(): Promise<boolean> {
-    return new Promise(resolve => {
-      this.authService.getAuth().onAuthStateChanged(user => {
-        if (!user) this.router.navigate(['login']);
-
-        resolve(user ? true : false);
-      })
-    });
+  canActivate(): Observable<boolean | UrlTree> {
+    return authState(this.authService.getAuth()).pipe(
+      take(1),
+      map(user => user ? true : this.router.createUrlTree(['/login']))
+    );
   }
 }

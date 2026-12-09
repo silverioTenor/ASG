@@ -1,24 +1,21 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <!-- <ion-menu-button></ion-menu-button> -->
-      <ion-button routerLink="../">
-        <ion-icon name="arrow-round-back"></ion-icon>
-      </ion-button>
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
     </ion-buttons>
     <ion-title>Oferta Promocional</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <ion-slides mode="ios" pager="ios" scrollbar="ios">
-    <ion-slide>
+  <swiper-container class="banner-slides" pagination="true" scrollbar="true" slides-per-view="1">
+    <swiper-slide>
       <img src="/assets/pageBanner/Sem título1.jpg">
-    </ion-slide>
-    <ion-slide>
+    </swiper-slide>
+    <swiper-slide>
       <img src="/assets/pageBanner/Sem título.jpg">
-    </ion-slide>
-  </ion-slides>
+    </swiper-slide>
+  </swiper-container>
 
   <div class="ion-padding">
     <h4><strong>Kit de Vigilância com 4 Câmeras IP 1.3 Megapixel 11 Leds infravermelho com acesso p2p</strong></h4>

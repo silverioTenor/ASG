@@ -26,8 +26,14 @@
     }
 }
 
-ion-slides {
+.login-slides {
     height: 100%;
+}
+
+swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .slide-inner {
@@ -48,11 +54,12 @@ ion-slides {
 }
 
 ion-segment {
-    ion-button {
+    ion-segment-button {
         width: 50%;
         margin: 5px;
         border-radius: 5px;
         color: #fff;
+        --color-checked: #fff;
     }
 }
 

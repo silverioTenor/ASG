@@ -1,38 +1,58 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { IonSlides } from '@ionic/angular';
-import { NativeKeyboard } from '@ionic-native/native-keyboard/ngx';
-import { Keyboard } from '@ionic-native/keyboard/ngx';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { SwiperContainer } from 'swiper/element';
 import { User } from 'src/app/model/user';
 import { MessageService } from 'src/app/services/message.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { KeyboardVisibilityService } from 'src/app/services/keyboard-visibility.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
+  standalone: false
 })
 export class LoginPage implements OnInit {
-  @ViewChild(IonSlides, { static: false }) slides: IonSlides;
+  @ViewChild('loginSwiper') loginSwiper?: ElementRef<SwiperContainer>;
 
   public userLogin: User = {};
   public userRegister: User = {};
-
+  public activeMode: 'login' | 'register' = 'login';
   constructor(
-    public nativaKeyboard: NativeKeyboard,
-    public keyboard: Keyboard,
     public auth: AuthService,
-    public msg: MessageService
+    public msg: MessageService,
+    public keyboardVisibility: KeyboardVisibilityService,
+    private router: Router
   ) { }
 
-  ngOnInit() { }
+  async ngOnInit() {
+    await this.keyboardVisibility.initialize();
+  }
 
-  mouseEvent(event: any) {
-    if (event.target.innerHTML === "Login") {
-      this.slides.slidePrev();
-    } else {
-      this.slides.slideNext();
+  private getErrorCode(error: unknown): string | undefined {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
+      return String((error as { code?: unknown }).code);
     }
-    // console.log(event);
+    return undefined;
+  }
+
+  setMode(mode: 'login' | 'register') {
+    this.activeMode = mode;
+    this.loginSwiper?.nativeElement.swiper?.slideTo(mode === 'login' ? 0 : 1);
+  }
+
+  onSlideChange() {
+    this.activeMode = this.loginSwiper?.nativeElement.swiper?.activeIndex === 1 ? 'register' : 'login';
+  }
+
+  private async navigateHome() {
+    try {
+      const navigated = await this.router.navigateByUrl('/home', { replaceUrl: true });
+      if (!navigated) throw new Error('Navigation to home was cancelled.');
+    } catch (error) {
+      console.error(error);
+      await this.msg.presentToast('Autenticação realizada, mas não foi possível abrir a página inicial.');
+    }
   }
 
   async login() {
@@ -40,10 +60,11 @@ export class LoginPage implements OnInit {
 
     try {
       await this.auth.login(this.userLogin);
+      await this.navigateHome();
     } catch (error) {
-      let message: string;
+      let message = 'Não foi possível entrar. Tente novamente!';
 
-      switch (error.code) {
+      switch (this.getErrorCode(error)) {
         case 'auth/argument-error':
           message = 'Os campos estão vazios ou não foram preenchidos corretamente.'
           break;
@@ -62,7 +83,6 @@ export class LoginPage implements OnInit {
       }
 
       this.msg.presentToast(message);
-      // console.error(error);
     } finally {
       this.msg.loading.dismiss();
     }
@@ -73,10 +93,11 @@ export class LoginPage implements OnInit {
 
     try {
       await this.auth.register(this.userRegister);
+      await this.navigateHome();
     } catch (error) {
-      let message: string;
+      let message = 'Não foi possível concluir o cadastro!';
 
-      switch (error.code) {
+      switch (this.getErrorCode(error)) {
         case 'auth/argument-error':
           message = 'Os campos estão vazios ou não foram preenchidos corretamente.'
           break;
@@ -95,7 +116,6 @@ export class LoginPage implements OnInit {
       }
 
       this.msg.presentToast(message);
-      // console.error(error);
     } finally {
       this.msg.loading.dismiss();
     }
