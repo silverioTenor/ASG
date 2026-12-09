@@ -1,5 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DetailsPage } from './details.page';
 
@@ -7,7 +7,7 @@ describe('DetailsPage', () => {
   let component: DetailsPage;
   let fixture: ComponentFixture<DetailsPage>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ DetailsPage ],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -23,5 +23,11 @@ describe('DetailsPage', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should provide a home fallback for the back button', () => {
+    const backButton = fixture.nativeElement.querySelector('ion-back-button');
+
+    expect(backButton?.getAttribute('defaultHref')).toBe('/home');
   });
 });

@@ -1,3 +1,6 @@
+import { firebaseConfig } from './firebase-config.generated';
+
 export const environment = {
-  production: true
+  production: true,
+  firebase: firebaseConfig
 };

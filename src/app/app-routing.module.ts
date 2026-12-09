@@ -11,7 +11,8 @@ const routes: Routes = [
   },
   { 
     path: 'login', 
-    loadChildren: './pages/login/login.module#LoginPageModule', canActivate: [LoginGuard]
+    loadChildren: () => import('./pages/login/login.module').then(m => m.LoginPageModule),
+    canActivate: [LoginGuard]
   },
   {
     path: 'home',
@@ -19,31 +20,43 @@ const routes: Routes = [
   },
   { 
     path: 'details', 
-    loadChildren: './pages/details/details.module#DetailsPageModule', canActivate: [AuthGuard] 
+    loadChildren: () => import('./pages/details/details.module').then(m => m.DetailsPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'details/:id', 
-    loadChildren: './pages/details/details.module#DetailsPageModule', canActivate: [AuthGuard] 
+    loadChildren: () => import('./pages/details/details.module').then(m => m.DetailsPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'services', 
-    loadChildren: './pages/services/services.module#ServicesPageModule', canActivate: [AuthGuard]
+    loadChildren: () => import('./pages/services/services.module').then(m => m.ServicesPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'password', 
-    loadChildren: './pages/password/password.module#PasswordPageModule', canActivate: [LoginGuard]
+    loadChildren: () => import('./pages/password/password.module').then(m => m.PasswordPageModule),
+    canActivate: [LoginGuard]
    },
   { 
     path: 'add-products', 
-    loadChildren: './pages/add-products/add-products.module#AddProductsPageModule', canActivate: [AuthGuard] 
+    loadChildren: () => import('./pages/add-products/add-products.module').then(m => m.AddProductsPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'add-products/:id',
+    loadChildren: () => import('./pages/add-products/add-products.module').then(m => m.AddProductsPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'products', 
-    loadChildren: './pages/products/products.module#ProductsPageModule', canActivate: [AuthGuard]  
+    loadChildren: () => import('./pages/products/products.module').then(m => m.ProductsPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'detail-banner', 
-    loadChildren: './pages/detail-banner/detail-banner.module#DetailBannerPageModule', canActivate: [AuthGuard] 
+    loadChildren: () => import('./pages/detail-banner/detail-banner.module').then(m => m.DetailBannerPageModule),
+    canActivate: [AuthGuard]
   },
 
 

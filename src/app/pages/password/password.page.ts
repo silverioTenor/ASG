@@ -1,27 +1,37 @@
 import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { AuthService } from 'src/app/services/auth.service';
 import { MessageService } from 'src/app/services/message.service';
 import { User } from 'src/app/model/user';
+import { KeyboardVisibilityService } from 'src/app/services/keyboard-visibility.service';
 
 @Component({
   selector: 'app-password',
   templateUrl: './password.page.html',
   styleUrls: ['./password.page.scss'],
+  standalone: false
 })
 export class PasswordPage implements OnInit {
 
   public userPassword: User = {};
 
   constructor(
-    public keyboard: Keyboard,
     public auth: AuthService,
     public msg: MessageService,
-    public router: Router
+    public router: Router,
+    public keyboardVisibility: KeyboardVisibilityService
   ) { }
 
-  ngOnInit() { }
+  async ngOnInit() {
+    await this.keyboardVisibility.initialize();
+  }
+
+  private getErrorCode(error: unknown): string | undefined {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
+      return String((error as { code?: unknown }).code);
+    }
+    return undefined;
+  }
 
   async forgotPassword() {
     await this.msg.presentLoading();
@@ -33,9 +43,9 @@ export class PasswordPage implements OnInit {
 
       this.router.navigate(['../']);
     } catch (error) {
-      let message: string;
+      let message = 'Não foi possível enviar o e-mail de recuperação!';
 
-      switch (error.code) {
+      switch (this.getErrorCode(error)) {
         case 'auth/argument-error':
           message = 'Os campos estão vazios ou não foram preenchidos corretamente.'
           break;

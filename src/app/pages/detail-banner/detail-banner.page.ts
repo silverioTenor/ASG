@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
   selector: 'app-detail-banner',
   templateUrl: './detail-banner.page.html',
   styleUrls: ['./detail-banner.page.scss'],
+  standalone: false
 })
 export class DetailBannerPage implements OnInit {
 

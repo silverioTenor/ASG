@@ -1,6 +1,7 @@
 import { User } from 'src/app/model/user';
 import { Injectable } from '@angular/core';
-import { AngularFireAuth } from '@angular/fire/auth';
+import { Auth, authState, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from '@angular/fire/auth';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -8,27 +9,31 @@ import { AngularFireAuth } from '@angular/fire/auth';
 export class AuthService {
 
   constructor(
-    private afa: AngularFireAuth
+    private afa: Auth
   ) { }
 
   login(user: User) {
-    return this.afa.auth.signInWithEmailAndPassword(user.email, user.password);
+    return signInWithEmailAndPassword(this.afa, user.email || '', user.password || '');
   }
 
   register(user: User) {
-    return this.afa.auth.createUserWithEmailAndPassword(user.email, user.password);
+    return createUserWithEmailAndPassword(this.afa, user.email || '', user.password || '');
   }
 
   logout() {
-    return this.afa.auth.signOut();
+    return signOut(this.afa);
   }
 
   getAuth() {
-    return this.afa.auth;
+    return this.afa;
   }
 
   forgotPassword(user: User) {
-    return this.afa.auth.sendPasswordResetEmail(user.email);
+    return sendPasswordResetEmail(this.afa, user.email || '');
+  }
+
+  getCurrentUserId() {
+    return firstValueFrom(authState(this.afa)).then(user => user ? user.uid : null);
   }
 
 }
